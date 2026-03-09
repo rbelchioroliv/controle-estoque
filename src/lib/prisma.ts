@@ -1,8 +1,6 @@
-// src/lib/prisma.ts
 import { PrismaClient } from '@prisma/client';
 import { PrismaLibSql } from '@prisma/adapter-libsql';
 
-// Agora ele puxa a URL exata do .env para não haver desencontro
 const adapter = new PrismaLibSql({
   url: process.env.DATABASE_URL || 'file:./prisma/dev.db'
 });

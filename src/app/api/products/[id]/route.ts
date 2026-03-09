@@ -1,4 +1,3 @@
-// src/app/api/products/[id]/route.ts
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
@@ -7,7 +6,7 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    // No Next.js 15/16, o params deve ser aguardado se for assíncrono
+  
     const { id } = await params; 
     const productId = Number(id);
 
@@ -22,7 +21,6 @@ export async function DELETE(
   }
 }
 
-// Aproveite e deixe o PUT pronto também para os botões de + e -
 export async function PUT(
   request: Request,
   { params }: { params: { id: string } }

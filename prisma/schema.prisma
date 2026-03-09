@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  name      String
+  location  String
+  sn        String?
+  quantity  Int      @default(0)
+  belongsTo String   @default("Matriz")
+  isBatch   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
